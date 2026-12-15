@@ -31,7 +31,7 @@ $('scheduleAnchor').onchange=()=>{draft.anchor=$('scheduleAnchor').value};
 $('saveSchedule').onclick=()=>{if(scheduleLocked())return;const next={mode:draft.mode,anchor:draft.mode==='weekly'?mondayKey:$('scheduleAnchor').value,days:[...draft.days]};if(!validSchedule(next)){scheduleMessage='scheduleInvalid';renderSchedule();return}schedule=next;try{localStorage.setItem(scheduleKey,JSON.stringify(schedule));scheduleMessage='scheduleSaved'}catch{scheduleMessage='scheduleTemporary'}render();$('scheduleStatus').scrollIntoView({block:'nearest'})};
 
 function renderNameSettings(){const t=dict[lang];for(const id of ['nameTitle','nameHint','saveNames','clearNames'])$(id).textContent=t[id];for(const a of ['A','B']){$('nameLabel'+a).textContent=t['role'+a];$('name'+a).placeholder=t['role'+a]}$('nameStatus').textContent=nameMessage?t[nameMessage]:''}
-function storeNames(next){names=next;namesConfigured=true;try{localStorage.setItem(nameKey,JSON.stringify(names));nameMessage='namesSaved'}catch{nameMessage='namesTemporary'}render();$('nameStatus').scrollIntoView({block:'nearest'})}
+function storeNames(next){names=next;namesConfigured=true;try{localStorage.setItem(nameKey,JSON.stringify(names));nameMessage='namesSaved'}catch{nameMessage='namesTemporary'}render();if(nameMessage==='namesSaved'){$('nameSettings').open=false;$('nameTitle').focus({preventScroll:true})}else{$('nameStatus').scrollIntoView({block:'nearest'})}}
 for(const a of ['A','B'])$('name'+a).value=names[a];
 $('nameSettings').open=!namesConfigured;
 $('nameForm').onsubmit=e=>{e.preventDefault();storeNames({A:cleanName($('nameA').value),B:cleanName($('nameB').value)});for(const a of ['A','B'])$('name'+a).value=names[a]};
