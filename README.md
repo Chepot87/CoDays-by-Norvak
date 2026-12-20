@@ -1,4 +1,10 @@
 # CoDays-by-Norvak
+
+## Project links
+
+- GitHub (public): https://github.com/Chepot87/CoDays-by-Norvak
+- Cloudflare (Live demo): https://codays-by-norvak.pages.dev/
+
 Co-parenting made simple. Built by Norvak.
 
 **[Open CoDays — live interactive demo](https://codays-by-norvak.pages.dev/)**
